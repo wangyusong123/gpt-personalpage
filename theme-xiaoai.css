@@ -1,0 +1,186 @@
+:root {
+  --okc-background: #ffffff;
+  --okc-surface: #f8fdff;
+  --okc-primary: #00d4ff;
+  --okc-primary-strong: #00a7d4;
+  --okc-accent: #ff6900;
+  --okc-text: #212121;
+  --okc-text-muted: #757575;
+  --okc-border: rgba(0, 212, 255, 0.2);
+  --okc-radius: 12px;
+  --okc-shadow: 0 4px 12px rgba(0, 212, 255, 0.25);
+  --okc-transition: 200ms ease-out;
+}
+
+body {
+  background: var(--okc-background);
+  color: var(--okc-text);
+  font-family: 'Poppins', 'Helvetica Neue', Arial, sans-serif;
+}
+
+a {
+  color: var(--okc-primary);
+  transition: color var(--okc-transition);
+}
+
+a:hover {
+  color: var(--okc-accent);
+}
+
+.okc-container {
+  background: var(--okc-surface);
+  border-radius: var(--okc-radius);
+  box-shadow: var(--okc-shadow);
+  padding: 24px;
+}
+
+button,
+.okc-button {
+  background: linear-gradient(135deg, var(--okc-primary), var(--okc-primary-strong));
+  color: #ffffff;
+  border: none;
+  border-radius: var(--okc-radius);
+  padding: 12px 20px;
+  font-weight: 600;
+  box-shadow: var(--okc-shadow);
+  transition: transform var(--okc-transition), box-shadow var(--okc-transition);
+}
+
+button:hover,
+.okc-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 24px rgba(0, 212, 255, 0.35);
+}
+
+button:disabled,
+.okc-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.okc-tabbar {
+  display: inline-flex;
+  background: rgba(0, 212, 255, 0.08);
+  border-radius: 999px;
+  padding: 6px;
+}
+
+.okc-tabbar button {
+  background: transparent;
+  color: var(--okc-text-muted);
+  box-shadow: none;
+}
+
+.okc-tabbar button.is-active {
+  background: #ffffff;
+  color: var(--okc-primary);
+  box-shadow: var(--okc-shadow);
+}
+
+.okc-table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: var(--okc-radius);
+}
+
+.okc-table thead {
+  background: rgba(0, 212, 255, 0.1);
+}
+
+.okc-table th,
+.okc-table td {
+  padding: 16px;
+  border-bottom: 1px solid var(--okc-border);
+  color: var(--okc-text);
+}
+
+.okc-table tbody tr {
+  position: relative;
+  transition: background var(--okc-transition);
+}
+
+.okc-table tbody tr::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: transparent;
+  border-radius: 0 8px 8px 0;
+  transition: background var(--okc-transition);
+}
+
+.okc-table tbody tr:hover {
+  background: rgba(0, 212, 255, 0.06);
+}
+
+.okc-table tbody tr:hover::before {
+  background: linear-gradient(180deg, var(--okc-primary), var(--okc-accent));
+}
+
+.okc-card {
+  background: #ffffff;
+  border-radius: var(--okc-radius);
+  box-shadow: var(--okc-shadow);
+  padding: 20px;
+  transition: transform var(--okc-transition), box-shadow var(--okc-transition);
+}
+
+.okc-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(0, 212, 255, 0.3);
+}
+
+.okc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0, 212, 255, 0.1);
+  color: var(--okc-primary);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.okc-cart-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--okc-accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  transition: transform var(--okc-transition), background var(--okc-transition);
+}
+
+.okc-cart-badge.is-empty {
+  background: rgba(117, 117, 117, 0.35);
+  transform: scale(0.85);
+}
+
+.okc-route-enter-active,
+.okc-route-leave-active {
+  transition: transform var(--okc-transition), opacity var(--okc-transition);
+}
+
+.okc-route-enter-from {
+  transform: translateX(30px);
+  opacity: 0;
+}
+
+.okc-route-enter-to,
+.okc-route-leave-from {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.okc-route-leave-to {
+  transform: translateX(-30px);
+  opacity: 0;
+}
